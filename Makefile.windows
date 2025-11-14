@@ -1,0 +1,12 @@
+
+BLENDER="C:\Program Files\Blender Foundation\Blender 4.5.2\blender.exe"
+
+all : \
+    test-scenes/city.pnct \
+    test-scenes/city.scene \
+
+test-scenes/city.scene : test-scenes/city.blend export-scene.py
+    $(BLENDER) --background --python export-scene.py -- "city.blend:Main" "test-scenes/city.scene"
+
+test-scenes/city.pnct : test-scenes/city.blend export-meshes.py
+    $(BLENDER) --background --python export-meshes.py -- "city.blend:Main" "test-scenes/city.pnct"
